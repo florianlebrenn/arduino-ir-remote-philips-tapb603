@@ -1,0 +1,16 @@
+# Arduino IDE
+*.elf
+*.hex
+*.eep
+*.map
+
+# Fichiers exclus du repo
+TECH-tutoriel-telecommande-ir-arduino.html
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code
+.vscode/

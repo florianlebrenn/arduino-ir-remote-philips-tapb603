@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Schéma de montage v2 — Clavier 4×4 TAPB603/10</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        padding: 24px;
+        color: #1e293b;
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .subtitle {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 28px;
+      }
+      .diagram-wrapper {
+        background: #fff;
+        border-radius: 12px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 28px;
+        overflow-x: auto;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .leg-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .leg-dot {
+        width: 20px;
+        height: 8px;
+        border-radius: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      thead tr {
+        background: #1e293b;
+        color: white;
+      }
+      th {
+        padding: 10px 14px;
+        text-align: left;
+      }
+      td {
+        padding: 9px 14px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .tag-orange {
+        background: #fff7ed;
+        color: #c2410c;
+        border: 1px solid #fed7aa;
+      }
+      .tag-red {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+      .tag-black {
+        background: #f1f5f9;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+      }
+      .callout {
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+      }
+      .callout-warn {
+        background: #fef2f2;
+        border-left: 4px solid #ef4444;
+      }
+      .callout-ok {
+        background: #f0fdf4;
+        border-left: 4px solid #22c55e;
+      }
+      .callout p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #374151;
+      }
+      .callout strong {
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔌 Schéma de montage v2 — Clavier matriciel 4×4</h1>
+    <p class="subtitle">
+      Philips TAPB603/10 · Arduino Uno Rev3 · Clavier AZDelivery 4×4 · Émetteur
+      IR
+    </p>
+
+    <!-- LÉGENDE -->
+    <div class="legend">
+      <div class="leg-item">
+        <div class="leg-dot" style="background: #ef4444"></div>
+        Rouge — 5V (alimentation)
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background: #1e293b"></div>
+        Noir — GND (masse)
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background: #f97316"></div>
+        Orange — Signal émetteur IR → D3
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background: #a855f7"></div>
+        Violet/gris — 8 fils clavier → D4…D11
+      </div>
+    </div>
+
+    <!-- DIAGRAMME SVG -->
+    <div class="diagram-wrapper">
+      <svg
+        viewBox="0 0 860 500"
+        width="100%"
+        style="max-width: 860px; display: block; margin: 0 auto"
+        font-family="system-ui,sans-serif"
+      >
+        <!-- ── ARDUINO ── -->
+        <rect
+          x="300"
+          y="80"
+          width="240"
+          height="320"
+          rx="10"
+          fill="#1a4d8f"
+          stroke="#0f3460"
+          stroke-width="3"
+        />
+        <text
+          x="420"
+          y="108"
+          text-anchor="middle"
+          font-size="10"
+          font-weight="700"
+          fill="#93c5fd"
+          letter-spacing="1"
+        >
+          ARDUINO
+        </text>
+        <text
+          x="420"
+          y="128"
+          text-anchor="middle"
+          font-size="20"
+          font-weight="900"
+          fill="white"
+        >
+          UNO
+        </text>
+        <!-- USB -->
+        <rect x="402" y="374" width="36" height="18" rx="3" fill="#94a3b8" />
+        <text
+          x="420"
+          y="387"
+          text-anchor="middle"
+          font-size="8"
+          font-weight="700"
+          fill="#1e293b"
+        >
+          USB
+        </text>
+
+        <!-- Pins gauche (POWER) -->
+        <!-- 5V -->
+        <circle
+          cx="300"
+          cy="150"
+          r="7"
+          fill="#ef4444"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text
+          x="288"
+          y="154"
+          text-anchor="end"
+          font-size="10"
+          font-weight="700"
+          fill="#bfdbfe"
+        >
+          5V
+        </text>
+        <!-- GND -->
+        <circle
+          cx="300"
+          cy="172"
+          r="7"
+          fill="#1e293b"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text
+          x="288"
+          y="176"
+          text-anchor="end"
+          font-size="10"
+          font-weight="700"
+          fill="#bfdbfe"
+        >
+          GND
+        </text>
+
+        <!-- Pins droite (DIGITAL) -->
+        <!-- D3 -->
+        <circle
+          cx="540"
+          cy="150"
+          r="7"
+          fill="#f97316"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="154" font-size="10" font-weight="700" fill="#bfdbfe">
+          D3 ⚠
+        </text>
+        <!-- D4 -->
+        <circle
+          cx="540"
+          cy="172"
+          r="7"
+          fill="#a855f7"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="176" font-size="10" font-weight="700" fill="#bfdbfe">
+          D4
+        </text>
+        <!-- D5 -->
+        <circle
+          cx="540"
+          cy="194"
+          r="7"
+          fill="#a855f7"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="198" font-size="10" font-weight="700" fill="#bfdbfe">
+          D5
+        </text>
+        <!-- D6 -->
+        <circle
+          cx="540"
+          cy="216"
+          r="7"
+          fill="#a855f7"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="220" font-size="10" font-weight="700" fill="#bfdbfe">
+          D6
+        </text>
+        <!-- D7 -->
+        <circle
+          cx="540"
+          cy="238"
+          r="7"
+          fill="#a855f7"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="242" font-size="10" font-weight="700" fill="#bfdbfe">
+          D7
+        </text>
+        <!-- D8 -->
+        <circle
+          cx="540"
+          cy="260"
+          r="7"
+          fill="#6366f1"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="264" font-size="10" font-weight="700" fill="#bfdbfe">
+          D8
+        </text>
+        <!-- D9 -->
+        <circle
+          cx="540"
+          cy="282"
+          r="7"
+          fill="#6366f1"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="286" font-size="10" font-weight="700" fill="#bfdbfe">
+          D9
+        </text>
+        <!-- D10 -->
+        <circle
+          cx="540"
+          cy="304"
+          r="7"
+          fill="#6366f1"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="308" font-size="10" font-weight="700" fill="#bfdbfe">
+          D10
+        </text>
+        <!-- D11 -->
+        <circle
+          cx="540"
+          cy="326"
+          r="7"
+          fill="#6366f1"
+          stroke="white"
+          stroke-width="2"
+        />
+        <text x="552" y="330" font-size="10" font-weight="700" fill="#bfdbfe">
+          D11
+        </text>
+
+        <!-- Légende lignes/colonnes dans l'Arduino -->
+        <text x="420" y="210" text-anchor="middle" font-size="9" fill="#93c5fd">
+          ← Lignes R1-R4
+        </text>
+        <text x="420" y="290" text-anchor="middle" font-size="9" fill="#c7d2fe">
+          ← Colonnes C1-C4
+        </text>
+
+        <!-- ── ÉMETTEUR IR ── -->
+        <rect
+          x="30"
+          y="100"
+          width="150"
+          height="90"
+          rx="8"
+          fill="#fef3c7"
+          stroke="#f59e0b"
+          stroke-width="2"
+        />
+        <text
+          x="105"
+          y="120"
+          text-anchor="middle"
+          font-size="12"
+          font-weight="800"
+          fill="#92400e"
+        >
+          📡 Émetteur IR
+        </text>
+        <text
+          x="105"
+          y="136"
+          text-anchor="middle"
+          font-size="10"
+          fill="#78350f"
+        >
+          Module MMMO
+        </text>
+        <text x="105" y="152" text-anchor="middle" font-size="9" fill="#92400e">
+          S → D3 – → GND + → 5V
+        </text>
+        <!-- Broches émetteur -->
+        <circle
+          cx="62"
+          cy="185"
+          r="6"
+          fill="#f97316"
+          stroke="#92400e"
+          stroke-width="1.5"
+        />
+        <text
+          x="62"
+          y="200"
+          text-anchor="middle"
+          font-size="9"
+          font-weight="700"
+          fill="#92400e"
+        >
+          S
+        </text>
+        <circle
+          cx="105"
+          cy="185"
+          r="6"
+          fill="#1e293b"
+          stroke="#92400e"
+          stroke-width="1.5"
+        />
+        <text
+          x="105"
+          y="200"
+          text-anchor="middle"
+          font-size="9"
+          font-weight="700"
+          fill="#92400e"
+        >
+          –
+        </text>
+        <circle
+          cx="148"
+          cy="185"
+          r="6"
+          fill="#ef4444"
+          stroke="#92400e"
+          stroke-width="1.5"
+        />
+        <text
+          x="148"
+          y="200"
+          text-anchor="middle"
+          font-size="9"
+          font-weight="700"
+          fill="#92400e"
+        >
+          +
+        </text>
+
+        <!-- ── CLAVIER 4×4 ── -->
+        <rect
+          x="620"
+          y="80"
+          width="200"
+          height="320"
+          rx="8"
+          fill="#f0fdf4"
+          stroke="#22c55e"
+          stroke-width="2"
+        />
+        <text
+          x="720"
+          y="104"
+          text-anchor="middle"
+          font-size="12"
+          font-weight="800"
+          fill="#14532d"
+        >
+          🔢 Clavier 4×4
+        </text>
+        <text
+          x="720"
+          y="120"
+          text-anchor="middle"
+          font-size="10"
+          fill="#166534"
+        >
+          AZDelivery
+        </text>
+
+        <!-- Grille touches -->
+        <!-- Ligne 1 -->
+        <rect
+          x="635"
+          y="132"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="654"
+          y="152"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          1
+        </text>
+        <rect
+          x="681"
+          y="132"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="700"
+          y="152"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          2
+        </text>
+        <rect
+          x="727"
+          y="132"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="746"
+          y="152"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          3
+        </text>
+        <rect
+          x="773"
+          y="132"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#bbf7d0"
+          stroke="#16a34a"
+        />
+        <text
+          x="792"
+          y="152"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          A
+        </text>
+        <!-- Ligne 2 -->
+        <rect
+          x="635"
+          y="170"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="654"
+          y="190"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          4
+        </text>
+        <rect
+          x="681"
+          y="170"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="700"
+          y="190"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          5
+        </text>
+        <rect
+          x="727"
+          y="170"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="746"
+          y="190"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          6
+        </text>
+        <rect
+          x="773"
+          y="170"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#bbf7d0"
+          stroke="#16a34a"
+        />
+        <text
+          x="792"
+          y="190"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          B
+        </text>
+        <!-- Ligne 3 -->
+        <rect
+          x="635"
+          y="208"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="654"
+          y="228"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          7
+        </text>
+        <rect
+          x="681"
+          y="208"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="700"
+          y="228"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          8
+        </text>
+        <rect
+          x="727"
+          y="208"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="746"
+          y="228"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          9
+        </text>
+        <rect
+          x="773"
+          y="208"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#bbf7d0"
+          stroke="#16a34a"
+        />
+        <text
+          x="792"
+          y="228"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          C
+        </text>
+        <!-- Ligne 4 -->
+        <rect
+          x="635"
+          y="246"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="654"
+          y="266"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          *
+        </text>
+        <rect
+          x="681"
+          y="246"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="700"
+          y="266"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          0
+        </text>
+        <rect
+          x="727"
+          y="246"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#dcfce7"
+          stroke="#22c55e"
+        />
+        <text
+          x="746"
+          y="266"
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+          fill="#14532d"
+        >
+          #
+        </text>
+        <rect
+          x="773"
+          y="246"
+          width="38"
+          height="30"
+          rx="4"
+          fill="#f1f5f9"
+          stroke="#94a3b8"
+        />
+        <text
+          x="792"
+          y="266"
+          text-anchor="middle"
+          font-size="11"
+          fill="#94a3b8"
+        >
+          D
+        </text>
+
+        <!-- 8 broches clavier en bas -->
+        <text x="720" y="300" text-anchor="middle" font-size="9" fill="#166534">
+          Connecteur 8 broches
+        </text>
+        <!-- R1 R2 R3 R4 C1 C2 C3 C4 -->
+        <circle
+          cx="645"
+          cy="318"
+          r="5"
+          fill="#a855f7"
+          stroke="#6b21a8"
+          stroke-width="1.5"
+        />
+        <text
+          x="645"
+          cy="333"
+          text-anchor="middle"
+          font-size="8"
+          fill="#6b21a8"
+          y="333"
+        >
+          R1
+        </text>
+        <circle
+          cx="666"
+          cy="318"
+          r="5"
+          fill="#a855f7"
+          stroke="#6b21a8"
+          stroke-width="1.5"
+        />
+        <text x="666" text-anchor="middle" font-size="8" fill="#6b21a8" y="333">
+          R2
+        </text>
+        <circle
+          cx="687"
+          cy="318"
+          r="5"
+          fill="#a855f7"
+          stroke="#6b21a8"
+          stroke-width="1.5"
+        />
+        <text x="687" text-anchor="middle" font-size="8" fill="#6b21a8" y="333">
+          R3
+        </text>
+        <circle
+          cx="708"
+          cy="318"
+          r="5"
+          fill="#a855f7"
+          stroke="#6b21a8"
+          stroke-width="1.5"
+        />
+        <text x="708" text-anchor="middle" font-size="8" fill="#6b21a8" y="333">
+          R4
+        </text>
+        <circle
+          cx="729"
+          cy="318"
+          r="5"
+          fill="#6366f1"
+          stroke="#3730a3"
+          stroke-width="1.5"
+        />
+        <text x="729" text-anchor="middle" font-size="8" fill="#3730a3" y="333">
+          C1
+        </text>
+        <circle
+          cx="750"
+          cy="318"
+          r="5"
+          fill="#6366f1"
+          stroke="#3730a3"
+          stroke-width="1.5"
+        />
+        <text x="750" text-anchor="middle" font-size="8" fill="#3730a3" y="333">
+          C2
+        </text>
+        <circle
+          cx="771"
+          cy="318"
+          r="5"
+          fill="#6366f1"
+          stroke="#3730a3"
+          stroke-width="1.5"
+        />
+        <text x="771" text-anchor="middle" font-size="8" fill="#3730a3" y="333">
+          C3
+        </text>
+        <circle
+          cx="792"
+          cy="318"
+          r="5"
+          fill="#6366f1"
+          stroke="#3730a3"
+          stroke-width="1.5"
+        />
+        <text x="792" text-anchor="middle" font-size="8" fill="#3730a3" y="333">
+          C4
+        </text>
+
+        <!-- ── FILS ÉMETTEUR ── -->
+        <!-- Orange : D3 → S émetteur -->
+        <polyline
+          points="300,150 240,150 240,60 62,60 62,179"
+          fill="none"
+          stroke="#f97316"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- Noir : GND → – émetteur -->
+        <polyline
+          points="300,172 252,172 252,76 105,76 105,179"
+          fill="none"
+          stroke="#1e293b"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- Rouge : 5V → + émetteur -->
+        <polyline
+          points="300,150 264,150 264,90 148,90 148,179"
+          fill="none"
+          stroke="#ef4444"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="6,3"
+        />
+
+        <!-- ── FILS CLAVIER ── -->
+        <!-- R1 D4 -->
+        <polyline
+          points="540,172 590,172 590,420 645,420 645,323"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- R2 D5 -->
+        <polyline
+          points="540,194 596,194 596,430 666,430 666,323"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="8,3"
+        />
+        <!-- R3 D6 -->
+        <polyline
+          points="540,216 602,216 602,440 687,440 687,323"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- R4 D7 -->
+        <polyline
+          points="540,238 608,238 608,450 708,450 708,323"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="8,3"
+        />
+        <!-- C1 D8 -->
+        <polyline
+          points="540,260 614,260 614,460 729,460 729,323"
+          fill="none"
+          stroke="#6366f1"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- C2 D9 -->
+        <polyline
+          points="540,282 620,282 620,468 750,468 750,323"
+          fill="none"
+          stroke="#6366f1"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="8,3"
+        />
+        <!-- C3 D10 -->
+        <polyline
+          points="540,304 626,304 626,476 771,476 771,323"
+          fill="none"
+          stroke="#6366f1"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- C4 D11 -->
+        <polyline
+          points="540,326 632,326 632,484 792,484 792,323"
+          fill="none"
+          stroke="#6366f1"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="8,3"
+        />
+
+        <!-- Points de jonction -->
+        <circle cx="62" cy="179" r="4" fill="#f97316" />
+        <circle cx="105" cy="179" r="4" fill="#1e293b" />
+        <circle cx="148" cy="179" r="4" fill="#ef4444" />
+      </svg>
+    </div>
+
+    <!-- MAPPING DES TOUCHES -->
+    <div
+      style="
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+      "
+    >
+      <h2 style="font-size: 16px; font-weight: 800; margin: 0 0 16px">
+        🎹 Mapping des 16 touches → commandes TAPB603/10
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Touche</th>
+            <th>Commande</th>
+            <th>Code RC6</th>
+            <th>Touche</th>
+            <th>Commande</th>
+            <th>Code RC6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Volume +</td>
+            <td><code>0x10</code></td>
+            <td><strong>A</strong></td>
+            <td>Power On/Off</td>
+            <td><code>0x0C</code></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Volume –</td>
+            <td><code>0x11</code></td>
+            <td><strong>B</strong></td>
+            <td>Source / Entrée</td>
+            <td><code>0xE8</code></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Mute</td>
+            <td><code>0x0D</code></td>
+            <td><strong>C</strong></td>
+            <td>Dolby Atmos</td>
+            <td><code>0x15</code></td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Piste préc.</td>
+            <td><code>0x5A</code></td>
+            <td><strong>D</strong></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>Play/Pause</td>
+            <td><code>0x5C</code></td>
+            <td><strong>*</strong></td>
+            <td>Dimmer LED</td>
+            <td><code>0xE9</code></td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>Piste suiv.</td>
+            <td><code>0x5B</code></td>
+            <td><strong>0</strong></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>Bass</td>
+            <td><code>0x1C</code></td>
+            <td><strong>#</strong></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>Égaliseur</td>
+            <td><code>0x4E</code></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td>Treble</td>
+            <td><code>0x1D</code></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TABLEAU CÂBLAGE -->
+    <div
+      style="
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      "
+    >
+      <h2 style="font-size: 16px; font-weight: 800; margin: 0 0 16px">
+        📋 Récapitulatif des connexions
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Composant — Broche</th>
+            <th>Arduino</th>
+            <th>Rôle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Émetteur IR — <strong>S</strong></td>
+            <td><strong>D3</strong> ⚠️</td>
+            <td>Signal IR 38 kHz (Timer 2, obligatoire)</td>
+          </tr>
+          <tr>
+            <td>Émetteur IR — <strong>–</strong></td>
+            <td>GND</td>
+            <td>Masse du module</td>
+          </tr>
+          <tr>
+            <td>Émetteur IR — <strong>+</strong></td>
+            <td>5V</td>
+            <td>Alimentation</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>R1</strong> (broche 1)</td>
+            <td>D4</td>
+            <td>Ligne 1 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>R2</strong> (broche 2)</td>
+            <td>D5</td>
+            <td>Ligne 2 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>R3</strong> (broche 3)</td>
+            <td>D6</td>
+            <td>Ligne 3 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>R4</strong> (broche 4)</td>
+            <td>D7</td>
+            <td>Ligne 4 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>C1</strong> (broche 5)</td>
+            <td>D8</td>
+            <td>Colonne 1 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>C2</strong> (broche 6)</td>
+            <td>D9</td>
+            <td>Colonne 2 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>C3</strong> (broche 7)</td>
+            <td>D10</td>
+            <td>Colonne 3 du clavier</td>
+          </tr>
+          <tr>
+            <td>Clavier — <strong>C4</strong> (broche 8)</td>
+            <td>D11</td>
+            <td>Colonne 4 du clavier</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn" style="margin-top: 16px">
+        <span style="font-size: 18px">⚠️</span>
+        <div>
+          <strong>Ordre des broches du clavier AZDelivery</strong>
+          <p>
+            Les 8 broches se lisent de gauche à droite sur le connecteur (face
+            avant du clavier) : <strong>R1 R2 R3 R4 C1 C2 C3 C4</strong>. Pas de
+            couleur standard — repérez-les en comptant depuis la gauche.
+          </p>
+        </div>
+      </div>
+      <div class="callout callout-ok" style="margin-top: 12px">
+        <span style="font-size: 18px">📦</span>
+        <div>
+          <strong>Bibliothèque requise en plus d'IRremote</strong>
+          <p>
+            Outils → Gérer les bibliothèques → rechercher
+            <strong>Keypad</strong> → installer
+            <strong>"Keypad by Mark Stanley, Alexander Brevig"</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
